@@ -13,15 +13,6 @@ __pycache__/
 !.env.example
 .venv/
 
-# Agents: symlinks to the shared rust-harness checkout (never commit the links);
-# .rpi stays real (rpi rejects a symlinked .rpi), local except settings.json.
-/.agents
-/.opencode
-/.pi
-/.rpi/sessions/
-/.rpi/.resource-lease
-/.rpi/native-packages.lock
-!.rpi/settings.json
 
 # Editors and OS
 .idea/

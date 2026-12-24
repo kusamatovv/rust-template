@@ -5,8 +5,7 @@ conventions for Rust projects developed with agents.
 
 Companion repository: [rust-harness](https://github.com/kusamatovv/rust-harness)
 (agent configs: skills, instructions, OpenCode/Pi folders). A project from
-this template typically also copies `rust-harness` configs in (globally or
-per project); the Rust-specific `AGENTS.md` rules ship here, the universal
+this template typically also relies on the global `rust-harness` config; the Rust-specific `AGENTS.md` rules ship here, the universal
 agent rules live in `rust-harness`.
 
 ## Layout
@@ -41,7 +40,7 @@ Then:
 2. Run `sh scripts/repo-template/setup.sh` once: it enables the git hooks and turns the
    clone origin into the `template` remote (for a template-button clone it
    adds the remote next to `origin`).
-3. Link the shared agent configs from `rust-harness` (see *Agent configs*).
+3. Nothing to link: agent configs are global (see *Agent configs*).
 4. Run `just check` before every commit.
 
 Starting a project edits only the `# rust-template` heading, the crate list in
@@ -67,15 +66,11 @@ and prints the manual finish steps; resolve conflicts only in shared files (`Car
 
 ## Agent configs
 
-Skills and harness configs are not part of this template; they come from
-[rust-harness](https://github.com/kusamatovv/rust-harness) as symlinks, never
-copies. Clone `rust-harness` next to the project and link its folders at the
-project root (`.rpi` stays real: rpi rejects a symlinked `.rpi`):
-
-```sh
-for d in .agents .opencode .pi; do ln -s ../rust-harness/$d $d; done
-mkdir -p .rpi && cp ../rust-harness/.rpi/settings.json .rpi/settings.json
-```
+Skills and harness configs are not part of this template and are NOT copied
+or linked per project. There is exactly one machine-wide configuration in
+[rust-harness](https://github.com/kusamatovv/rust-harness); the global config
+paths (`~/.agents`, `~/.pi/agent`, `~/.rpi/agent`, `~/.config/opencode`) are
+symlinks into that checkout. Project roots carry no agent folders at all.
 
 The versioned `.rpi/settings.json` points `skillDirs` at `.agents/skills`.
 This template ships only the Rust `AGENTS.md` section; merge it with the

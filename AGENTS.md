@@ -3,9 +3,9 @@
 Rust project instructions, shipped with
 [rust-template](https://github.com/kusamatovv/rust-template). Merge these
 rules into the project's `AGENTS.md` (the universal rules come from
-[rust-harness](https://github.com/kusamatovv/rust-harness): link its
-folders at the project root instead of copying; see the template
-README). The `rust` skill owns the detailed Rust rules; this file only
+[rust-harness](https://github.com/kusamatovv/rust-harness): it is the
+single machine-wide config, linked from the global config paths; project
+roots carry no agent folders. See the template README). The `rust` skill owns the detailed Rust rules; this file only
 pins the project-wide invariants a checker or lint enforces.
 
 ## Index
