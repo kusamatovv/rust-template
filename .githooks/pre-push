@@ -22,8 +22,10 @@ while read -r local_ref local_sha _remote_ref remote_sha; do
         refs/heads/*)
             branch=${local_ref#refs/heads/}
             [ "$branch" = "main" ] && continue
-            if [ "${#branch}" -ge 50 ] || ! printf '%s' "$branch" | grep -Eq '^(feat|fix|docs|test|refactor|perf|build|chore)/[a-z0-9]+(-[a-z0-9]+)*$'; then
-                echo "branch-naming: $branch must use <type>/<short-kebab-description>" >&2
+            # <type>/<issue-number>-<short-kebab-description> per the workflow
+            # skill; issue numbers are capped so the whole name stays < 50.
+            if [ "${#branch}" -ge 50 ] || ! printf '%s' "$branch" | grep -Eq '^(feat|fix|docs|test|refactor|perf|build|chore)/[0-9]{1,6}-[a-z0-9]+(-[a-z0-9]+)*$'; then
+                echo "branch-naming: $branch must use <type>/<issue-number>-<short-kebab-description>" >&2
                 errors=1
             fi
             if [ "$remote_sha" = "$zero" ]; then

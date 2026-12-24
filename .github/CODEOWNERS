@@ -1,0 +1,8 @@
+# Template-owned paths: fixes land here first, then sync downstream
+# (scripts/repo-template/update.sh). Everything else is the project owner.
+/Cargo.toml @kusamatovv
+/justfile @kusamatovv
+/.githooks/ @kusamatovv
+/.github/workflows/ci.yml @kusamatovv
+/scripts/repo-template/ @kusamatovv
+* @kusamatovv

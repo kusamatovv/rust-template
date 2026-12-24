@@ -25,8 +25,10 @@ agent rules live in `rust-harness`.
 
 ## Usage
 
-Clone with history preserved, so later syncs can cherry-pick template commits. Do not use
-the GitHub template button: it severs the history.
+This repository is a GitHub template: create a project from it with the green
+**Use this template** button (history is severed, which is fine — syncs arrive
+through `scripts/repo-template/update.sh` over the `template` remote, see
+below), or clone it and run `setup.sh` to keep the shared history:
 
 ```sh
 git clone https://github.com/kusamatovv/rust-template.git <project>
@@ -37,8 +39,10 @@ Then:
 
 1. Adjust `Cargo.toml`, `rust-toolchain.toml` and the crate list.
 2. Run `sh scripts/repo-template/setup.sh` once: it enables the git hooks and turns the
-   clone origin into the `template` remote.
-3. Run `just check` before every commit.
+   clone origin into the `template` remote (for a template-button clone it
+   adds the remote next to `origin`).
+3. Link the shared agent configs from `rust-harness` (see *Agent configs*).
+4. Run `just check` before every commit.
 
 Starting a project edits only the `# rust-template` heading, the crate list in
 `Cargo.toml` (rename or replace the skeleton crate under `crates/app`),
@@ -63,11 +67,19 @@ and prints the manual finish steps; resolve conflicts only in shared files (`Car
 
 ## Agent configs
 
-Skills and harness configs are not part of this template; copy them from
-[rust-harness](https://github.com/kusamatovv/rust-harness) (globally or into
-the project root). This template ships only the Rust `AGENTS.md` section;
-merge it with the universal `AGENTS.md` from `rust-harness` when creating a
-project.
+Skills and harness configs are not part of this template; they come from
+[rust-harness](https://github.com/kusamatovv/rust-harness) as symlinks, never
+copies. Clone `rust-harness` next to the project and link its folders at the
+project root (`.rpi` stays real: rpi rejects a symlinked `.rpi`):
+
+```sh
+for d in .agents .opencode .pi; do ln -s ../rust-harness/$d $d; done
+mkdir -p .rpi && cp ../rust-harness/.rpi/settings.json .rpi/settings.json
+```
+
+The versioned `.rpi/settings.json` points `skillDirs` at `.agents/skills`.
+This template ships only the Rust `AGENTS.md` section; merge it with the
+universal `AGENTS.md` from `rust-harness` when creating a project.
 
 ## License
 

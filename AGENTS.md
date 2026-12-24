@@ -3,10 +3,10 @@
 Rust project instructions, shipped with
 [rust-template](https://github.com/kusamatovv/rust-template). Merge these
 rules into the project's `AGENTS.md` (the universal rules come from
-[rust-harness](https://github.com/kusamatovv/rust-harness): copy its
-`AGENTS.md` to the global config directory or the project root). The
-`rust` skill owns the detailed Rust rules; this file only pins the
-project-wide invariants a checker or lint enforces.
+[rust-harness](https://github.com/kusamatovv/rust-harness): link its
+folders at the project root instead of copying; see the template
+README). The `rust` skill owns the detailed Rust rules; this file only
+pins the project-wide invariants a checker or lint enforces.
 
 ## Index
 - Keep context small: read the files the task needs, not the whole repository, exploiting project entry points (`Cargo.toml`, `lib.rs`/`main.rs` or equivalents) to understand which parts are affected by the task.

@@ -1,0 +1,67 @@
+name: Task
+description: Standard workflow task (the harness `workflow` skill). An agent creates this Issue from a human prompt.
+title: ""
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check for a duplicate first (title and label search).
+        Fill the fields below; the creator applies the labels (exactly one
+        `type:*`, area labels, `breaking` when applicable) — see the
+        `workflow` skill, "Create and claim the Issue", and
+        `references/protocol.md` (Labels).
+  - type: dropdown
+    id: task-type
+    attributes:
+      label: Task type
+      description: Determines the branch/commit prefix (audit/decision are Issue-only types).
+      options:
+        - feat
+        - fix
+        - refactor
+        - docs
+        - audit
+        - decision
+    validations:
+      required: true
+  - type: textarea
+    id: areas
+    attributes:
+      label: Areas
+      description: Area/specification labels (slug per area). One or more.
+      placeholder: app
+    validations:
+      required: true
+  - type: dropdown
+    id: breaking
+    attributes:
+      label: Breaking
+      description: Does the task change public API or manifest semantics?
+      options:
+        - No
+        - Yes — breaks public API or manifest semantics
+        - Unknown — assess during the audit
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What exactly changes — crates/areas, files, snapshot items. A checkable volume, not "improve the crate".
+      placeholder: app — inventory of X, types per Y, gate green.
+    validations:
+      required: true
+  - type: textarea
+    id: definition-of-done
+    attributes:
+      label: Definition of Done
+      description: Acceptance criterion, including the local gate.
+      placeholder: just check green; regression test added; docs updated.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Blocks / blocked by what; owner decisions (status:needs-decision when applicable).
+      placeholder: No dependencies.
