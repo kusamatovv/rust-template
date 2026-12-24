@@ -1,0 +1,117 @@
+version: 1
+
+extends:
+  - alint://bundled/oss-baseline@v1
+  - alint://bundled/rust@v1
+  - alint://bundled/hygiene/no-tracked-artifacts@v1
+  - alint://bundled/hygiene/lockfiles@v1
+  - alint://bundled/agent-hygiene@v1
+
+rules:
+  # Advisory oss-baseline rules that template projects decide for themselves.
+  - id: oss-security-policy-exists
+    level: off
+  - id: oss-dependency-update-tool
+    level: off
+  - id: oss-codeowners-exists
+    level: off
+  - id: oss-code-of-conduct-exists
+    level: off
+
+  - id: configs-at-root
+    kind: file_absent
+    paths:
+      include: ["**/clippy.toml", "**/rustfmt.toml", "**/rust-toolchain.toml"]
+      exclude: ["clippy.toml", "rustfmt.toml", "rust-toolchain.toml"]
+    level: error
+    message: "tool configuration must live at the repository root"
+
+  - id: test-files-snake-case
+    kind: filename_case
+    paths: ["crates/*/tests/*.rs"]
+    case: snake
+    level: error
+    message: "integration test file names must be snake_case"
+
+  - id: final-newline
+    kind: final_newline
+    paths:
+      include: ["**/*.rs", "**/*.toml", "**/*.md", ".githooks/*", "justfile"]
+    level: warning
+    fix:
+      file_append_final_newline: {}
+
+  - id: line-endings-lf
+    kind: line_endings
+    paths:
+      include: ["**/*.rs", "**/*.toml", "**/*.md", ".githooks/*", "justfile"]
+    target: lf
+    level: error
+    fix:
+      file_normalize_line_endings: {}
+
+  - id: no-bom
+    kind: no_bom
+    paths: ["**/*.rs", "**/*.toml", "**/*.md"]
+    level: error
+    fix:
+      file_strip_bom: {}
+
+  - id: no-secrets
+    kind: file_content_forbidden
+    paths:
+      include: ["**/*.rs", "**/*.toml", "**/*.md", "**/*.yml", "**/*.yaml", "**/*.json"]
+    pattern: '(?i)(-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36,}|xox[baprs]-[A-Za-z0-9-]{10,})'
+    level: error
+    message: "possible secret committed; move credentials to environment variables"
+
+  - id: markdown-links-resolve
+    kind: markdown_links_resolve
+    paths: ["**/*.md"]
+    level: error
+
+  - id: crate-name-kebab
+    kind: toml_path_matches
+    paths: ["crates/*/Cargo.toml"]
+    path: "$.package.name"
+    matches: "^[a-z0-9]+(-[a-z0-9]+)*$"
+    level: error
+    message: "crate names must be in kebab-case"
+
+  - id: edition-inherited
+    kind: toml_path_equals
+    paths: ["crates/*/Cargo.toml"]
+    path: "$.package.edition.workspace"
+    equals: true
+    level: error
+    message: "all crates must inherit edition from from workspace manifest"
+
+  - id: rust-version-inherited
+    kind: toml_path_equals
+    paths: ["crates/*/Cargo.toml"]
+    path: "$.package['rust-version'].workspace"
+    equals: true
+    level: error
+    message: "all crates must inherit rust-version from from workspace manifest"
+
+  - id: lints-from-workspace
+    kind: toml_path_equals
+    paths: ["crates/*/Cargo.toml"]
+    path: "$.lints.workspace"
+    equals: true
+    level: error
+    message: "all crates must inherit lints from from workspace manifest"
+
+  - id: no-per-crate-rust-lints
+    kind: toml_path_absent
+    paths: ["crates/*/Cargo.toml"]
+    path: "$.lints.rust"
+    level: error
+    message: "all crates must inherit lints from from workspace manifest"
+
+  - id: no-per-crate-clippy-lints
+    kind: toml_path_absent
+    paths: ["crates/*/Cargo.toml"]
+    path: "$.lints.clippy"
+    level: error
+    message: "all crates must inherit clippy lints from from workspace manifest"

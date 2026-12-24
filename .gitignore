@@ -1,0 +1,26 @@
+# Cargo
+/target/
+**/*.rs.bk
+*.pdb
+
+# Python checkers
+__pycache__/
+*.py[cod]
+
+# Environment and local state
+.env
+.env.*
+!.env.example
+.venv/
+
+# Local agent state
+.pi/npm/
+.pi/quiet-tools/
+.rpi/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+# (LICENSES/ is tracked; do not ignore it)

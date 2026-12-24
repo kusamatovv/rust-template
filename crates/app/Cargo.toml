@@ -1,0 +1,10 @@
+[package]
+name = "app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Skeleton crate shipped with the template; rename it for the project or delete it and add your own crates"
+license = "MIT"
+
+[lints]
+workspace = true
