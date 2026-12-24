@@ -69,10 +69,9 @@ and prints the manual finish steps; resolve conflicts only in shared files (`Car
 Skills and harness configs are not part of this template and are NOT copied
 or linked per project. There is exactly one machine-wide configuration in
 [rust-harness](https://github.com/kusamatovv/rust-harness); the global config
-paths (`~/.agents`, `~/.pi/agent`, `~/.rpi/agent`, `~/.config/opencode`) are
+paths (`~/.agents`, `~/.pi/agent`, `~/.config/opencode`) are
 symlinks into that checkout. Project roots carry no agent folders at all.
 
-The versioned `.rpi/settings.json` points `skillDirs` at `.agents/skills`.
 This template ships only the Rust `AGENTS.md` section; merge it with the
 universal `AGENTS.md` from `rust-harness` when creating a project.
 
