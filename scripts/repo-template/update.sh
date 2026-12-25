@@ -39,7 +39,19 @@ target=$(git rev-parse template/main)
 # sync commit, or the merge-base before the first sync.
 last=$(git log -1 --format=%B --grep='^Template-Sync:' | sed -n 's/^Template-Sync: //p' | head -n 1)
 if [ -z "$last" ]; then
-    last=$(git merge-base HEAD template/main)
+    # No merge-base: histories are unrelated (repo created by copying template
+    # files). Tolerate git merge-base exiting 1 under set -e and stop with
+    # manual first-sync instructions instead of dying silently.
+    last=$(git merge-base HEAD template/main || true)
+    if [ -z "$last" ]; then
+        echo "error: no Template-Sync trailer and no merge-base with template/main;" >&2
+        echo "the first sync is manual: cherry-pick the template commits onto a" >&2
+        echo "chore/sync-template branch, squash them into one" >&2
+        echo "'chore(template): sync rust-template' commit carrying a" >&2
+        echo "'Template-Sync: <template-main-sha>' trailer, run just check," >&2
+        echo "then fast-forward the current branch." >&2
+        exit 1
+    fi
 fi
 if [ "$last" = "$target" ]; then
     echo "already synced to $target"
