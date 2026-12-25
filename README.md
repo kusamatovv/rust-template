@@ -5,8 +5,7 @@ conventions for Rust projects developed with agents.
 
 Companion repository: [rust-harness](https://github.com/kusamatovv/rust-harness)
 (agent configs: skills, instructions, OpenCode/Pi folders). A project from
-this template typically also relies on the global `rust-harness` config; the Rust-specific `AGENTS.md` rules ship here, the universal
-agent rules live in `rust-harness`.
+this template typically also relies on the global `rust-harness` config; all agent rules (universal and Rust-specific) live there.
 
 ## Layout
 
@@ -14,7 +13,7 @@ agent rules live in `rust-harness`.
 - `Cargo.toml`, `clippy.toml`, `rustfmt.toml`, `rust-toolchain.toml` - Rust tool configs.
 - `justfile`, `.alint.yml`, `.githooks/` - local gate and git hooks.
 - `scripts/repo-template/` - `setup.sh` / `update.sh` for downstream sync.
-- `AGENTS.md` - Rust project instructions; merge into the project's `AGENTS.md`.
+- `AGENTS.md` - pointer only: agent rules live in `rust-harness`; projects add only their project-specific rules to their own copy.
 
 ## Requirements
 
@@ -51,7 +50,7 @@ Starting a project edits only the `# rust-template` heading, the crate list in
 ## Sync a project with this template
 
 Template files (`scripts/repo-template/`, root configs, `.githooks/`,
-`justfile`, `AGENTS.md` Rust section) are not edited in projects. Send a fix to this
+`justfile`) are not edited in projects. Send a fix to this
 repository first, then sync it downstream with a clean working tree:
 
 ```sh
@@ -62,7 +61,7 @@ The script cherry-picks new `template/main` commits onto a `chore/sync-template`
 squashes them into one sync commit stamped with a `Template-Sync:` trailer, runs
 `just check`, and fast-forwards the current branch. On a cherry-pick conflict it stops
 and prints the manual finish steps; resolve conflicts only in shared files (`Cargo.toml`,
-`README.md`, `AGENTS.md`).
+`README.md`).
 
 ## Agent configs
 
@@ -72,8 +71,10 @@ or linked per project. There is exactly one machine-wide configuration in
 paths (`~/.agents`, `~/.pi/agent`, `~/.config/opencode`) are
 symlinks into that checkout. Project roots carry no agent folders at all.
 
-This template ships only the Rust `AGENTS.md` section; merge it with the
-universal `AGENTS.md` from `rust-harness` when creating a project.
+This template ships no agent instructions: the universal and Rust rules are
+the `AGENTS.md` and `rust` skill in `rust-harness`, loaded globally on the
+machine. A project created from this template keeps only its
+project-specific rules in its own `AGENTS.md`.
 
 ## License
 

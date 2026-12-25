@@ -59,7 +59,7 @@ git checkout -b "$sync_branch"
 if ! git cherry-pick "$last"..template/main; then
     cat >&2 <<'EOF'
 error: cherry-pick stopped (conflict or failed hook).
-Resolve conflicts only in shared files (Cargo.toml, README.md, AGENTS.md),
+Resolve conflicts only in shared files (Cargo.toml, README.md),
 then finish manually:
   git add -A
   GIT_EDITOR=true git cherry-pick --continue
