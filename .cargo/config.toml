@@ -1,0 +1,5 @@
+# Dev artifacts without debuginfo: much smaller target/ and lighter linking
+# on agent-heavy machines. Override manually when debugging a project:
+#   CARGO_PROFILE_DEV_DEBUG=2 cargo test
+[profile.dev]
+debug = false
